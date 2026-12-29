@@ -1,124 +1,134 @@
-# Hospital Emergency Room Analysis
 
-An interactive Power BI report exploring emergency room patient demographics, waiting times, admissions, and department referrals.
+# Hospital Emergency Room Performance Analysis
+
+### Healthcare Analytics | Emergency Room Operations | Power BI Dashboard
+
+![Power BI](https://img.shields.io/badge/Power%20BI-Data%20Visualization-F2C811?logo=powerbi&logoColor=black)
+![Power Query](https://img.shields.io/badge/Power%20Query-Data%20Transformation-217346)
+![DAX](https://img.shields.io/badge/DAX-Business%20Intelligence-0078D4)
+![Domain](https://img.shields.io/badge/Domain-Healthcare%20Analytics-009688)
+
+---
 
 ## Project Overview
 
-This project examines emergency room activity through patient-level records and operational indicators.
+This project presents an interactive Hospital Emergency Room
+Performance Dashboard developed using Microsoft Power BI.
 
-The report includes demographic analysis, waiting-time monitoring, admission status, department referrals, and a patient detail view.
+The analysis focuses on patient demographics, emergency room
+waiting times, admission status, patient satisfaction, and
+department referral patterns.
 
-Although the repository name contains “PPT,” the uploaded report file is a Power BI template (`.pbit`).
+The objective is to transform patient-level operational data
+into actionable insights that support healthcare performance
+monitoring and evidence-based operational planning.
 
-## Report Pages
+---
 
-| Page | Purpose |
-|---|---|
-| ER Overview | Key indicators, demographics, and referrals |
-| 2.ER Overview | Waiting-time target status and admission analysis |
-| Patients Details | Detailed patient record table |
-| Insights | Written observations and recommendations |
-| 2.Insights | Proposed resource allocation priorities |
+## Business Objectives
+
+- Monitor emergency room patient volume.
+- Evaluate average patient waiting time.
+- Measure waiting-time target achievement.
+- Analyse patient admission patterns.
+- Evaluate patient satisfaction scores.
+- Identify department referral demand.
+- Explore patient demographic distributions.
+- Identify opportunities for operational improvement.
+
+---
+
+## Key Performance Indicators
+
+| KPI | Displayed Value |
+|---|---:|
+| Patient Records Represented | 9,216 |
+| Average Waiting Time | 35.26 |
+| Average Patient Satisfaction Score | 4.99 |
+| Admitted Patients / Records | 4,612 |
+| Non-Admitted Patients / Records | 4,604 |
+| Waiting-Time Target Missed | 59.3% |
+| Within Waiting-Time Target | 40.7% |
+| Records with Named Department Referrals | 3,816 |
+
+> These figures are based on the published dashboard and its
+> documentation. The original source workbook is not included,
+> so the results have not been independently recalculated.
+> The satisfaction scale and record-level granularity require
+> further validation.
+
+---
 
 ## Dashboard Preview
 
-### Patient and Referral Overview
+### 01. Emergency Room Overview
 
-![Patient and Referral Overview](screenshort%201.jpeg)
+![ER Overview](./screenshort%201.jpeg)
 
-### Operational Metrics
+Provides an overview of patient demographics, waiting time,
+satisfaction scores, and department referral patterns.
 
-![Operational Metrics](screenshort%202.jpeg)
+### 02. Operational Performance
 
-### Patient Details
+![Operational Performance](./screenshort%202.jpeg)
 
-![Patient Details](screenshort%203.jpeg)
+Highlights waiting-time target achievement, patient admission
+status, and operational performance indicators.
 
-### Insights
+### 03. Patient Details
 
-![Insights](screenshort%204.jpeg)
+A detailed patient-level report is included in the Power BI
+template for record-level exploration.
 
-### Resource Allocation Recommendations
+Patient-level screenshots should only be publicly shared
+after confirming that the data is synthetic or appropriately
+de-identified.
 
-![Resource Allocation Recommendations](screenshort%205.jpeg)
+### 04. Analytical Insights
 
-## Project Objectives
+The report includes a narrative insights page highlighting
+observed patterns and operational considerations.
 
-- Monitor patient volume and average waiting time.
-- Examine patient satisfaction scores.
-- Compare admitted and non-admitted records.
-- Analyse waiting-time target classifications.
-- Explore department referral patterns.
-- Describe patient demographics.
-- Support further operational investigation.
+### 05. Resource Allocation Analysis
 
-## Tools and Technologies
+The report explores potential resource allocation priorities
+based on patient demand and emergency room performance.
 
-| Tool | Application |
-|---|---|
-| Power BI Desktop | Interactive reporting and visualisation |
-| Power Query | Excel import, type conversion, and date/time extraction |
-| DAX | Patient counts, averages, and target calculations |
-| Microsoft Excel | Source dataset format |
+---
 
-## Dataset Structure
+## Key Analytical Findings
 
-The main table is `Hospital ER_Hospital ER`.
+### 1. Waiting-Time Performance
 
-| Area | Fields |
-|---|---|
-| Patient identifiers | Patient Id, Patient First Inital, Patient Last Name |
-| Demographics | Patient Gender, Patient Age, Patient Race |
-| Admission information | Patient Admission Date, Admitted vs Not Admitted, Patient Admin Flag |
-| Service information | Department Referral, Patient Waittime, Target Status |
-| Experience | Patient Satisfaction Score |
-| Additional source field | Patients CM |
-| Derived attributes | Day, day name, hour, month, age groups, hour groups |
+The dashboard reports an average waiting time of 35.26,
+described as minutes in the report narrative.
 
-The dataset source, reporting period, satisfaction scale, and meaning of `Patients CM` require documentation.
+Approximately 59.3% of records are classified as missing
+the waiting-time target, while 40.7% are within the target.
 
-## Key Findings
-
-### 1. Waiting Time and Satisfaction
-
-The overview displays:
-
-| Metric | Displayed Value |
-|---|---:|
-| Average Waiting Time | 35.26 |
-| Average Patient Satisfaction Score | 4.99 |
-
-Waiting time is described as minutes in the report narrative. The source definition should confirm this unit.
-
-The satisfaction scale is not documented. The patient detail screenshot includes scores of **10**, so the average should not be labelled as “4.99 out of 5.”
-
-### 2. Waiting-Time Target Status
-
-| Classification | Displayed Count | Displayed Share |
+| Target Status | Records | Percentage |
 |---|---:|---:|
 | Target Missed | 5,467 | 59.3% |
 | Within Target | 3,749 | 40.7% |
 
-The two displayed counts total **9,216**.
+This pattern highlights the need to investigate waiting-time
+distributions, patient demand, and operational capacity.
 
-The model also contains a measure using a waiting-time threshold of **30**. The source `Target Status` classifications should be checked against this threshold.
+### 2. Patient Admission Analysis
 
-### 3. Admission Status
-
-| Status | Displayed Count | Displayed Share |
-|---|---:|---:|
-| Admitted | 4,612 | 50.0% |
-| Not Admitted | 4,604 | 50.0% |
-
-Admission status is almost evenly split in the displayed report.
-
-These counts describe the selected dataset and do not independently indicate admission appropriateness or clinical outcomes.
-
-### 4. Department Referrals
-
-| Department Referral | Displayed Count |
+| Admission Status | Records |
 |---|---:|
-| None | 5,400 |
+| Admitted | 4,612 |
+| Not Admitted | 4,604 |
+
+Admission and non-admission records are almost evenly
+distributed in the displayed dataset.
+
+### 3. Department Referral Analysis
+
+| Department | Records |
+|---|---:|
+| No Referral | 5,400 |
 | General Practice | 1,840 |
 | Orthopedics | 995 |
 | Physiotherapy | 276 |
@@ -127,105 +137,197 @@ These counts describe the selected dataset and do not independently indicate adm
 | Gastroenterology | 178 |
 | Renal | 86 |
 
-General Practice has the largest displayed count among named referral departments.
+General Practice has the highest recorded referral volume
+among the named departments, followed by Orthopedics.
 
-The category totals sum to **9,216**. Excluding `None` gives **3,816** displayed records assigned to named departments. A distinct referred-patient total requires validation of patient identifiers and record-level structure.
+A total of 3,816 records are associated with named referral
+departments. The number of distinct referred patients
+requires validation using unique patient identifiers.
 
-### 5. Patient Demographics
+### 4. Patient Demographics
 
-The gender chart displays:
-
-- Male: **51.05%**
-- Female: **48.69%**
-- NC: **0.26%**
-
-The meaning of `NC` should be documented.
-
-The race chart displays:
-
-| Category | Displayed Count |
+| Gender Category | Percentage |
 |---|---:|
-| White | 2,571 |
-| African American | 1,951 |
-| Two or More Races | 1,557 |
-| Asian | 1,060 |
-| Declined to Identify | 1,030 |
-| Pacific Islander | 549 |
-| Native American/Alaska Native | 498 |
+| Male | 51.05% |
+| Female | 48.69% |
+| NC | 0.26% |
 
-White is the largest displayed category, representing approximately **27.9%** of the category total. It is not a majority.
+The dataset contains a nearly balanced gender distribution.
 
-These demographic distributions are descriptive and do not establish differences in healthcare access or outcomes.
+The meaning of the NC category requires documentation.
+Demographic distributions are descriptive and do not
+independently establish differences in healthcare outcomes.
 
-> Findings are based on the uploaded screenshots and inspected model definitions. The source workbook is not included, so the figures have not been independently recalculated.
+### 5. Patient Satisfaction
 
-## Existing DAX Measures
+The dashboard displays an average patient satisfaction
+score of 4.99.
 
-### Total Patients
+The original scoring scale and satisfaction response count
+should be verified before interpreting this value.
+
+---
+
+## Tools & Technologies
+
+| Technology | Application |
+|---|---|
+| Microsoft Power BI | Interactive Dashboard Development |
+| Power Query | Data Cleaning and Transformation |
+| DAX | KPI Development and Business Calculations |
+| Microsoft Excel | Source Dataset Format |
+| GitHub | Project Documentation and Version Control |
+
+---
+
+## Data Preparation & Analysis Workflow
+
+1. Import the source Excel dataset into Power BI.
+2. Promote headers and standardize data types.
+3. Review missing values and invalid records.
+4. Extract temporal attributes from admission timestamps.
+5. Create patient age and time-based groupings.
+6. Develop analytical measures using DAX.
+7. Design interactive visualizations and report pages.
+8. Validate KPI calculations and filter behaviour.
+9. Generate operational insights and recommendations.
+
+---
+
+## Dataset Structure
+
+The primary data table is:
+
+`Hospital ER_Hospital ER`
+
+| Data Category | Fields |
+|---|---|
+| Patient Identification | Patient Id |
+| Demographics | Patient Gender, Patient Age, Patient Race |
+| Admission | Patient Admission Date, Patient Admin Flag |
+| Referral | Department Referral |
+| Operational Performance | Patient Waittime, Target Status |
+| Patient Experience | Patient Satisfaction Score |
+| Derived Attributes | Day, Month, Hour, Age Group |
+
+---
+
+## Proposed DAX Measure Improvements
+
+The following measures are proposed corrections and additions.
+They must be implemented and validated in Power BI Desktop
+before the dashboard visuals are updated.
+
+### Total Unique Patients
 
 ```dax
-Total patients =
-DISTINCTCOUNT(
+Total Unique Patients =
+DISTINCTCOUNTNOBLANK(
     'Hospital ER_Hospital ER'[Patient Id]
 )
 ```
 
-This measure counts distinct patient identifiers, which may differ from visit counts if patients have multiple records.
+### Total Patient Records
+
+```dax
+Total Patient Records =
+COUNTROWS('Hospital ER_Hospital ER')
+```
+
+Patient records should only be interpreted as visits after
+confirming that each row represents one emergency room visit.
 
 ### Average Waiting Time
 
 ```dax
-Avg Wait Time =
+Average Waiting Time =
 AVERAGE(
     'Hospital ER_Hospital ER'[Patient Waittime]
 )
 ```
 
-### Average Satisfaction Score
+### Average Patient Satisfaction
 
 ```dax
-Patient Satisfaction Score =
+Average Patient Satisfaction =
 AVERAGE(
     'Hospital ER_Hospital ER'[Patient Satisfaction Score]
 )
 ```
 
-Blank scores are excluded from the average.
-
-### Patients Waiting 30 or Less
+### Valid Satisfaction Responses
 
 ```dax
-% of patients =
-DIVIDE(
-    CALCULATE(
-        [Total patients],
+Satisfaction Response Count =
+COUNT(
+    'Hospital ER_Hospital ER'[Patient Satisfaction Score]
+)
+```
+
+### Records with Valid Waiting Time
+
+```dax
+Valid Waiting Time Records =
+COUNTROWS(
+    FILTER(
+        'Hospital ER_Hospital ER',
+        NOT ISBLANK(
+            'Hospital ER_Hospital ER'[Patient Waittime]
+        ) &&
+        'Hospital ER_Hospital ER'[Patient Waittime] >= 0
+    )
+)
+```
+
+### Records Within Waiting-Time Target
+
+```dax
+Within Waiting Time Target =
+COUNTROWS(
+    FILTER(
+        'Hospital ER_Hospital ER',
+        NOT ISBLANK(
+            'Hospital ER_Hospital ER'[Patient Waittime]
+        ) &&
+        'Hospital ER_Hospital ER'[Patient Waittime] >= 0 &&
         'Hospital ER_Hospital ER'[Patient Waittime] <= 30
-    ),
-    [Total patients]
+    )
 )
 ```
 
-Validate blank waiting times before using this measure for target reporting.
-
-## Referral Measure Correction
-
-The existing measure is:
+### Waiting-Time Target Achievement Rate
 
 ```dax
-Number of Patients Referred =
-DISTINCTCOUNT(
-    'Hospital ER_Hospital ER'[Department Referral]
+Target Achievement Rate =
+DIVIDE(
+    [Within Waiting Time Target],
+    [Valid Waiting Time Records]
 )
 ```
 
-This counts distinct referral categories, not referred patients. It explains the displayed card value of **8**.
+### Waiting-Time Target Missed Rate
 
-A proposed replacement is:
+```dax
+Target Missed Rate =
+VAR ValidRecords = [Valid Waiting Time Records]
+RETURN
+    DIVIDE(
+        ValidRecords - [Within Waiting Time Target],
+        ValidRecords
+    )
+```
+
+Format both rate measures as percentages.
+
+The 30-minute threshold is based on the existing model logic
+and should be validated against the intended target definition.
+
+### Corrected Referred Patients Measure
 
 ```dax
 Referred Patients =
 CALCULATE(
-    [Total patients],
+    [Total Unique Patients],
     KEEPFILTERS(
         FILTER(
             VALUES(
@@ -233,86 +335,125 @@ CALCULATE(
             ),
             NOT ISBLANK(
                 'Hospital ER_Hospital ER'[Department Referral]
-            )
-            &&
+            ) &&
             TRIM(
                 'Hospital ER_Hospital ER'[Department Referral]
-            ) <> ""
-            &&
-            TRIM(
-                'Hospital ER_Hospital ER'[Department Referral]
-            ) <> "None"
+            ) <> "" &&
+            UPPER(
+                TRIM(
+                    'Hospital ER_Hospital ER'[Department Referral]
+                )
+            ) <> "NONE"
         )
     )
 )
 ```
 
-This proposed measure counts distinct patient IDs associated with a nonblank, named referral department. Validate source labels before replacing the existing card.
+### Referral Rate
 
-## Analysis Workflow
+```dax
+Referral Rate =
+DIVIDE(
+    [Referred Patients],
+    [Total Unique Patients]
+)
+```
 
-1. Import the Excel worksheet into Power BI.
-2. Promote column headers and assign data types.
-3. Extract day, weekday, hour, and month from admission timestamps.
-4. Create age and hour groups.
-5. Define patient counts, average metrics, and waiting-time calculations.
-6. Build overview, operational, and patient-detail pages.
-7. Add navigation buttons and report filters.
-8. Validate written insights against the current filter context.
+Format Referral Rate as a percentage.
+
+The corrected measure calculates distinct referred patients
+rather than counting distinct department categories.
+
+---
 
 ## Operational Recommendations
 
-- Investigate waiting-time distributions by day and hour.
-- Compare patient volume with staffing schedules before changing resources.
-- Review the General Practice referral workload.
-- Validate admission, referral, and target-status definitions.
-- Report satisfaction response counts alongside average scores.
-- Replace static narrative figures with verified, consistently filtered results.
+- Investigate peak patient arrival periods.
+- Analyse waiting-time performance by day and hour.
+- Compare staffing availability with patient demand.
+- Evaluate the referral workload of General Practice
+  and Orthopedics.
+- Monitor waiting-time target achievement consistently.
+- Validate patient satisfaction scoring and response counts.
+- Improve KPI definitions and reporting consistency.
+- Conduct further analysis before implementing operational
+  or resource allocation changes.
 
-These recommendations are proposed analytical actions. No operational improvement or clinical benefit has been measured.
+---
+
+## Skills Demonstrated
+
+- Healthcare Data Analytics
+- Exploratory Data Analysis
+- Data Cleaning and Transformation
+- DAX Measure Development
+- KPI Design and Validation
+- Interactive Dashboard Development
+- Data Visualization
+- Business Intelligence Reporting
+- Analytical Storytelling
+- Operational Performance Analysis
+
+---
 
 ## Repository Contents
 
 | File | Description |
 |---|---|
-| `Hopital Emergency Room PPT.pbit` | Power BI report template |
-| `screenshort 1.jpeg` | Demographic and referral overview |
-| `screenshort 2.jpeg` | Operational metrics |
-| `screenshort 3.jpeg` | Patient details |
-| `screenshort 4.jpeg` | Written insights |
-| `screenshort 5.jpeg` | Resource allocation recommendations |
-| `README.md` | Project documentation |
+| Hopital Emergency Room PPT.pbit | Power BI Report Template |
+| screenshort 1.jpeg | ER Overview |
+| screenshort 2.jpeg | Operational Performance |
+| screenshort 3.jpeg | Patient Details |
+| screenshort 4.jpeg | Analytical Insights |
+| screenshort 5.jpeg | Resource Allocation Insights |
+| README.md | Project Documentation |
 
-## How to Open the Project
+[View Power BI Template](./Hopital%20Emergency%20Room%20PPT.pbit)
+
+---
+
+## How to Use This Project
 
 1. Download or clone this repository.
-2. Open `Hopital Emergency Room PPT.pbit` in Power BI Desktop.
-3. Obtain a compatible `Hospital ER_Hospital ER.xlsx` workbook.
-4. Update the Source path in Power Query.
-5. Confirm the `Hospital ER_Hospital ER` worksheet.
+2. Install Microsoft Power BI Desktop.
+3. Open the `.pbit` template file.
+4. Obtain the compatible source Excel workbook.
+5. Update the source file path in Power Query.
 6. Apply changes and refresh the report.
+7. Validate all calculations before using the results.
 
-> The template references an Excel file on the author's local computer. The source workbook is not included in the repository.
+The original source workbook is currently not included
+in this repository.
 
-## Limitations and Future Improvements
+---
 
-- Document dataset provenance, reporting dates, and record-level structure.
-- Distinguish unique patients from emergency room visits.
-- Correct the referral card measure.
-- Confirm the satisfaction scale and remove unsupported “out of 5” labels.
-- Reconcile the static Insights page with the dashboard totals.
-- Remove unsupported month-over-month improvement claims until verified.
-- Correct the claim that the largest race category represents a majority.
-- Label the day/hour matrix with the exact metric being displayed.
-- Sort weekdays, hour groups, and age groups chronologically.
-- Review age grouping: the current “0–10” expression includes ages 1–10 but excludes age 0.
-- Expand truncated KPI values and labels.
-- Parameterise the source workbook path.
-- Validate missing waiting times, scores, and patient identifiers.
-- Confirm that published patient details are synthetic or appropriately de-identified.
+## Limitations & Future Enhancements
+
+- Document the original dataset source and reporting period.
+- Validate the distinction between unique patients and visits.
+- Implement the corrected referral KPI.
+- Standardize missing-value handling.
+- Confirm the patient satisfaction scale.
+- Reconcile static insights with dynamic dashboard results.
+- Improve chronological sorting of time-based categories.
+- Parameterize the source file path.
+- Add dynamic trend analysis and performance comparisons.
+- Verify patient data anonymization before public sharing.
+
+This project is intended for analytical demonstration.
+It does not establish measured clinical improvements or
+provide clinical decision-making guidance.
+
+---
 
 ## Author
 
 **Junaed Bogdadi**
 
+Data Analytics Portfolio | Power BI | Business Intelligence
+
 [GitHub Profile](https://github.com/junaed-bogdadi)
+
+---
+
+*Transforming Healthcare Data into Actionable Insights.*
